@@ -7,6 +7,7 @@ let package = Package(
     products: [
         .library(name: "PositiveFingerJudge", targets: ["PositiveFingerJudge"]),
         .executable(name: "pf-evaluate", targets: ["pf-evaluate"]),
+        .executable(name: "pf-lab", targets: ["pf-lab"]),
     ],
     targets: [
         .target(
@@ -18,10 +19,22 @@ let package = Package(
             dependencies: ["PositiveFingerJudge"],
             path: "Sources/pf-evaluate"
         ),
+        .target(
+            name: "PositiveFingerLabCore",
+            dependencies: ["PositiveFingerJudge"]
+        ),
+        .executableTarget(
+            name: "pf-lab",
+            dependencies: ["PositiveFingerLabCore", "PositiveFingerJudge"]
+        ),
         .testTarget(
             name: "PositiveFingerJudgeTests",
             dependencies: ["PositiveFingerJudge"],
             path: "Tests/PositiveFingerJudgeTests"
+        ),
+        .testTarget(
+            name: "PositiveFingerLabCoreTests",
+            dependencies: ["PositiveFingerLabCore", "PositiveFingerJudge"]
         ),
     ]
 )
