@@ -1,0 +1,194 @@
+{
+  "Dataset/generated/generated_1000.jsonl": {
+    "count": 1000,
+    "unique_texts": 1000,
+    "duplicate_groups": 0,
+    "duplicate_examples": {},
+    "labels": {
+      "positive": 250,
+      "negative": 250,
+      "neutral": 250,
+      "ambiguous": 250
+    },
+    "categories": {
+      "complex_emotion": 125,
+      "context_dependent": 125,
+      "contrast": 50,
+      "daily_conversation": 120,
+      "negation": 60,
+      "negative_expression": 90,
+      "neutral": 190,
+      "positive_expression": 140,
+      "sarcasm": 50,
+      "slang": 50
+    },
+    "crosstab": {
+      "neutral": {
+        "neutral": 190
+      },
+      "negative_expression": {
+        "negative": 90
+      },
+      "positive_expression": {
+        "positive": 140
+      },
+      "context_dependent": {
+        "ambiguous": 125
+      },
+      "slang": {
+        "positive": 25,
+        "negative": 25
+      },
+      "complex_emotion": {
+        "ambiguous": 125
+      },
+      "contrast": {
+        "negative": 25,
+        "positive": 25
+      },
+      "negation": {
+        "negative": 30,
+        "positive": 30
+      },
+      "daily_conversation": {
+        "positive": 30,
+        "negative": 30,
+        "neutral": 60
+      },
+      "sarcasm": {
+        "negative": 50
+      }
+    },
+    "length_buckets": {
+      "long": 193,
+      "medium": 360,
+      "short": 447
+    },
+    "tones": {
+      "casual": 308,
+      "emotional": 171,
+      "neutral": 210,
+      "polite": 256,
+      "sarcastic": 29,
+      "slang": 26
+    },
+    "characters": {
+      "min": 5,
+      "max": 88,
+      "mean": 34.79,
+      "over_200": 0
+    },
+    "review_status": {
+      "unreviewed": 1000
+    },
+    "known_categories": [
+      "complex_emotion",
+      "context_dependent",
+      "contrast",
+      "daily_conversation",
+      "negation",
+      "negative_expression",
+      "neutral",
+      "positive_expression",
+      "sarcasm",
+      "slang"
+    ],
+    "unknown_categories": []
+  },
+  "Dataset/test/test_1000.jsonl": {
+    "count": 1000,
+    "unique_texts": 1000,
+    "duplicate_groups": 0,
+    "duplicate_examples": {},
+    "labels": {
+      "positive": 250,
+      "negative": 250,
+      "neutral": 250,
+      "ambiguous": 250
+    },
+    "categories": {
+      "complex_emotion": 125,
+      "context_dependent": 125,
+      "contrast": 50,
+      "daily_conversation": 120,
+      "negation": 60,
+      "negative_expression": 90,
+      "neutral": 190,
+      "positive_expression": 140,
+      "sarcasm": 50,
+      "slang": 50
+    },
+    "crosstab": {
+      "neutral": {
+        "neutral": 190
+      },
+      "negative_expression": {
+        "negative": 90
+      },
+      "positive_expression": {
+        "positive": 140
+      },
+      "context_dependent": {
+        "ambiguous": 125
+      },
+      "slang": {
+        "positive": 25,
+        "negative": 25
+      },
+      "complex_emotion": {
+        "ambiguous": 125
+      },
+      "contrast": {
+        "negative": 25,
+        "positive": 25
+      },
+      "negation": {
+        "negative": 30,
+        "positive": 30
+      },
+      "daily_conversation": {
+        "positive": 30,
+        "negative": 30,
+        "neutral": 60
+      },
+      "sarcasm": {
+        "negative": 50
+      }
+    },
+    "length_buckets": {
+      "long": 193,
+      "medium": 360,
+      "short": 447
+    },
+    "tones": {
+      "casual": 308,
+      "emotional": 171,
+      "neutral": 210,
+      "polite": 256,
+      "sarcastic": 29,
+      "slang": 26
+    },
+    "characters": {
+      "min": 5,
+      "max": 88,
+      "mean": 34.79,
+      "over_200": 0
+    },
+    "review_status": {
+      "unreviewed": 1000
+    },
+    "known_categories": [
+      "complex_emotion",
+      "context_dependent",
+      "contrast",
+      "daily_conversation",
+      "negation",
+      "negative_expression",
+      "neutral",
+      "positive_expression",
+      "sarcasm",
+      "slang"
+    ],
+    "unknown_categories": []
+  }
+}

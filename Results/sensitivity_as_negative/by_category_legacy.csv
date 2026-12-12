@@ -1,0 +1,11 @@
+category,count,accuracy,positive_miss,negative_as_positive,negative_miss,false_alarm
+complex_emotion,125,0.000000,0,0,0,0
+context_dependent,125,0.000000,0,0,0,0
+contrast,50,0.200000,0,3,22,0
+daily_conversation,120,0.650000,0,0,30,0
+negation,60,0.000000,0,5,25,0
+negative_expression,90,0.000000,0,0,90,0
+neutral,190,1.000000,0,0,0,0
+positive_expression,140,0.421429,0,0,0,0
+sarcasm,50,0.000000,0,19,31,0
+slang,50,0.040000,0,0,25,0

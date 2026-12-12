@@ -1,0 +1,500 @@
+{
+  "count": 1000,
+  "missing_predictions": 0,
+  "missing_ids": [],
+  "accuracy": 0.55,
+  "macro_f1": 0.496574,
+  "weighted_f1": 0.496574,
+  "confusion": {
+    "positive": {
+      "positive": 164,
+      "negative": 25,
+      "neutral": 57,
+      "ambiguous": 4
+    },
+    "negative": {
+      "positive": 73,
+      "negative": 108,
+      "neutral": 58,
+      "ambiguous": 11
+    },
+    "neutral": {
+      "positive": 0,
+      "negative": 0,
+      "neutral": 250,
+      "ambiguous": 0
+    },
+    "ambiguous": {
+      "positive": 89,
+      "negative": 13,
+      "neutral": 120,
+      "ambiguous": 28
+    }
+  },
+  "per_class": {
+    "positive": {
+      "precision": 0.503067,
+      "recall": 0.656,
+      "f1": 0.569444,
+      "support": 250,
+      "share": 0.25,
+      "true_positive": 164,
+      "false_positive": 162,
+      "false_negative": 86
+    },
+    "negative": {
+      "precision": 0.739726,
+      "recall": 0.432,
+      "f1": 0.545455,
+      "support": 250,
+      "share": 0.25,
+      "true_positive": 108,
+      "false_positive": 38,
+      "false_negative": 142
+    },
+    "neutral": {
+      "precision": 0.515464,
+      "recall": 1.0,
+      "f1": 0.680272,
+      "support": 250,
+      "share": 0.25,
+      "true_positive": 250,
+      "false_positive": 235,
+      "false_negative": 0
+    },
+    "ambiguous": {
+      "precision": 0.651163,
+      "recall": 0.112,
+      "f1": 0.191126,
+      "support": 250,
+      "share": 0.25,
+      "true_positive": 28,
+      "false_positive": 15,
+      "false_negative": 222
+    }
+  },
+  "binary_positive": {
+    "tp": 164,
+    "fp": 162,
+    "fn": 86,
+    "tn": 588,
+    "precision": 0.503067,
+    "recall": 0.656,
+    "f1": 0.569444,
+    "accuracy": 0.752
+  },
+  "errors": {
+    "positive_miss": 25,
+    "negative_as_positive": 73,
+    "negative_miss": 58,
+    "false_alarm": 0
+  },
+  "gold_counts": {
+    "positive": 250,
+    "negative": 250,
+    "neutral": 250,
+    "ambiguous": 250
+  },
+  "predicted_counts": {
+    "positive": 326,
+    "negative": 146,
+    "neutral": 485,
+    "ambiguous": 43
+  },
+  "by_label_source": {
+    "construction": {
+      "count": 1000,
+      "accuracy": 0.55,
+      "macro_f1": 0.496574,
+      "errors": {
+        "positive_miss": 25,
+        "negative_as_positive": 73,
+        "negative_miss": 58,
+        "false_alarm": 0
+      }
+    }
+  },
+  "by_category": {
+    "complex_emotion": {
+      "count": 125,
+      "accuracy": 0.224,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 45,
+          "negative": 9,
+          "neutral": 43,
+          "ambiguous": 28
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 0,
+        "negative_miss": 0,
+        "false_alarm": 0
+      }
+    },
+    "context_dependent": {
+      "count": 125,
+      "accuracy": 0.0,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 44,
+          "negative": 4,
+          "neutral": 77,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 0,
+        "negative_miss": 0,
+        "false_alarm": 0
+      }
+    },
+    "contrast": {
+      "count": 50,
+      "accuracy": 0.32,
+      "confusion": {
+        "positive": {
+          "positive": 10,
+          "negative": 1,
+          "neutral": 14,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 11,
+          "negative": 6,
+          "neutral": 8,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 1,
+        "negative_as_positive": 11,
+        "negative_miss": 8,
+        "false_alarm": 0
+      }
+    },
+    "daily_conversation": {
+      "count": 120,
+      "accuracy": 0.816667,
+      "confusion": {
+        "positive": {
+          "positive": 17,
+          "negative": 0,
+          "neutral": 13,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 3,
+          "negative": 21,
+          "neutral": 4,
+          "ambiguous": 2
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 60,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 3,
+        "negative_miss": 4,
+        "false_alarm": 0
+      }
+    },
+    "negation": {
+      "count": 60,
+      "accuracy": 0.0,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 24,
+          "neutral": 2,
+          "ambiguous": 4
+        },
+        "negative": {
+          "positive": 24,
+          "negative": 0,
+          "neutral": 6,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 24,
+        "negative_as_positive": 24,
+        "negative_miss": 6,
+        "false_alarm": 0
+      }
+    },
+    "negative_expression": {
+      "count": 90,
+      "accuracy": 0.677778,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 2,
+          "negative": 61,
+          "neutral": 23,
+          "ambiguous": 4
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 2,
+        "negative_miss": 23,
+        "false_alarm": 0
+      }
+    },
+    "neutral": {
+      "count": 190,
+      "accuracy": 1.0,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 190,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 0,
+        "negative_miss": 0,
+        "false_alarm": 0
+      }
+    },
+    "positive_expression": {
+      "count": 140,
+      "accuracy": 0.807143,
+      "confusion": {
+        "positive": {
+          "positive": 113,
+          "negative": 0,
+          "neutral": 27,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 0,
+        "negative_miss": 0,
+        "false_alarm": 0
+      }
+    },
+    "sarcasm": {
+      "count": 50,
+      "accuracy": 0.02,
+      "confusion": {
+        "positive": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 33,
+          "negative": 1,
+          "neutral": 12,
+          "ambiguous": 4
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 33,
+        "negative_miss": 12,
+        "false_alarm": 0
+      }
+    },
+    "slang": {
+      "count": 50,
+      "accuracy": 0.86,
+      "confusion": {
+        "positive": {
+          "positive": 24,
+          "negative": 0,
+          "neutral": 1,
+          "ambiguous": 0
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 19,
+          "neutral": 5,
+          "ambiguous": 1
+        },
+        "neutral": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        },
+        "ambiguous": {
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "ambiguous": 0
+        }
+      },
+      "errors": {
+        "positive_miss": 0,
+        "negative_as_positive": 0,
+        "negative_miss": 5,
+        "false_alarm": 0
+      }
+    }
+  },
+  "sarcasm_as_negative": false,
+  "error_definitions": {
+    "positive_miss": {
+      "gold": "positive",
+      "predicted": "negative"
+    },
+    "negative_as_positive": {
+      "gold": "negative",
+      "predicted": "positive"
+    },
+    "negative_miss": {
+      "gold": "negative",
+      "predicted": "neutral"
+    },
+    "false_alarm": {
+      "gold": "neutral",
+      "predicted": "negative"
+    }
+  },
+  "extra_prediction_ids": 0,
+  "extra_ids": []
+}

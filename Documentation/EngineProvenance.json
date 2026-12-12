@@ -1,0 +1,39 @@
+{
+  "engine": "PositiveFinger PositiveJudge",
+  "source_repo": "runrun128/PositiveFinger",
+  "source_checkout": "../PositiveFinger",
+  "source_commit": "8c2726994a9bf8d1211eee6212872ec74a11dc76",
+  "source_dirty": false,
+  "synced_at": "2026-12-12T06:10:04Z",
+  "note": "Copied verbatim by Scripts/sync-engine.sh. Do not edit the vendored engine files; judgment logic must stay identical to the app.",
+  "files": [
+    {
+      "file": "PositiveJudgeEngine.swift",
+      "source_path": "../PositiveFinger/PositiveFinger/PositiveJudgeEngine.swift",
+      "vendored_path": "Sources/PositiveFingerJudge/Engine/PositiveJudgeEngine.swift",
+      "source_sha256": "d43b47ce37439412940073bb594f769c5765de7cd010bbb201ff34e1798f8688",
+      "vendored_sha256": "d43b47ce37439412940073bb594f769c5765de7cd010bbb201ff34e1798f8688"
+    },
+    {
+      "file": "PositiveJudgeLexicon.swift",
+      "source_path": "../PositiveFinger/PositiveFinger/PositiveJudgeLexicon.swift",
+      "vendored_path": "Sources/PositiveFingerJudge/Engine/PositiveJudgeLexicon.swift",
+      "source_sha256": "cde3b9c1f50729e0f4acdaaae4576f3737f5677ccc72d4241d45aeee4231e837",
+      "vendored_sha256": "cde3b9c1f50729e0f4acdaaae4576f3737f5677ccc72d4241d45aeee4231e837"
+    },
+    {
+      "file": "PositiveJudgeAdapter.swift",
+      "source_path": "../PositiveFinger/PositiveFinger/PositiveJudgeAdapter.swift",
+      "vendored_path": "Sources/PositiveFingerJudge/Engine/PositiveJudgeAdapter.swift",
+      "source_sha256": "5ec09bdd7a970747e5474d2a51128dbe1976ef8a9ac4fa8e0eb74b72ffdc118f",
+      "vendored_sha256": "5ec09bdd7a970747e5474d2a51128dbe1976ef8a9ac4fa8e0eb74b72ffdc118f"
+    },
+    {
+      "file": "PositiveEngine.swift",
+      "source_path": "../PositiveFinger/PositiveFinger/PositiveEngine.swift",
+      "vendored_path": "Sources/PositiveFingerJudge/Engine/PositiveEngine.swift",
+      "source_sha256": "8066792fbe95149b680601cfb2a0ce82bf8dfa91c3c1c8764ad1c906c7b97968",
+      "vendored_sha256": "8066792fbe95149b680601cfb2a0ce82bf8dfa91c3c1c8764ad1c906c7b97968"
+    }
+  ]
+}

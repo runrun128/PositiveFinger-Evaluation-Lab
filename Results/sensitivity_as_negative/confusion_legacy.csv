@@ -1,0 +1,5 @@
+gold\predicted,positive,negative,neutral,ambiguous
+positive,89,0,161,0
+negative,27,0,223,0
+neutral,0,0,250,0
+ambiguous,85,0,165,0

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="544" viewBox="0 0 540 544" font-family="'Hiragino Sans', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif">
+<rect width="540" height="544" fill="#ffffff"/>
+<text x="132.0" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="bold">Confusion matrix — v2</text>
+<text x="132.0" y="62.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">行 = 正解ラベル / 列 = 予測ラベル</text>
+<text x="178.0" y="82.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">positive</text>
+<text x="270.0" y="82.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">negative</text>
+<text x="362.0" y="82.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">neutral</text>
+<text x="454.0" y="82.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">ambiguous</text>
+<text x="118.0" y="147.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">positive</text>
+<rect x="132" y="96" width="92" height="92" fill="rgba(47, 158, 110, 0.721)" stroke="#2f9e6e" stroke-width="1"/>
+<text x="178.0" y="149.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">162</text>
+<rect x="224" y="96" width="92" height="92" fill="rgba(47, 158, 110, 0.252)" stroke="#d9dee5" stroke-width="1"/>
+<text x="270.0" y="149.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">25</text>
+<rect x="316" y="96" width="92" height="92" fill="rgba(47, 158, 110, 0.344)" stroke="#d9dee5" stroke-width="1"/>
+<text x="362.0" y="149.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">57</text>
+<rect x="408" y="96" width="92" height="92" fill="rgba(47, 158, 110, 0.197)" stroke="#d9dee5" stroke-width="1"/>
+<text x="454.0" y="149.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">6</text>
+<text x="118.0" y="239.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">negative</text>
+<rect x="132" y="188" width="92" height="92" fill="rgba(47, 158, 110, 0.376)" stroke="#d9dee5" stroke-width="1"/>
+<text x="178.0" y="241.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">68</text>
+<rect x="224" y="188" width="92" height="92" fill="rgba(47, 158, 110, 0.581)" stroke="#2f9e6e" stroke-width="1"/>
+<text x="270.0" y="241.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">108</text>
+<rect x="316" y="188" width="92" height="92" fill="rgba(47, 158, 110, 0.347)" stroke="#d9dee5" stroke-width="1"/>
+<text x="362.0" y="241.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">58</text>
+<rect x="408" y="188" width="92" height="92" fill="rgba(47, 158, 110, 0.226)" stroke="#d9dee5" stroke-width="1"/>
+<text x="454.0" y="241.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">16</text>
+<text x="118.0" y="331.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">neutral</text>
+<rect x="132" y="280" width="92" height="92" fill="#eef2f6" stroke="#d9dee5" stroke-width="1"/>
+<text x="178.0" y="333.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">0</text>
+<rect x="224" y="280" width="92" height="92" fill="#eef2f6" stroke="#d9dee5" stroke-width="1"/>
+<text x="270.0" y="333.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">0</text>
+<rect x="316" y="280" width="92" height="92" fill="rgba(47, 158, 110, 0.950)" stroke="#2f9e6e" stroke-width="1"/>
+<text x="362.0" y="333.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">250</text>
+<rect x="408" y="280" width="92" height="92" fill="#eef2f6" stroke="#d9dee5" stroke-width="1"/>
+<text x="454.0" y="333.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">0</text>
+<text x="118.0" y="423.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal">ambiguous</text>
+<rect x="132" y="372" width="92" height="92" fill="rgba(47, 158, 110, 0.436)" stroke="#d9dee5" stroke-width="1"/>
+<text x="178.0" y="425.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">89</text>
+<rect x="224" y="372" width="92" height="92" fill="rgba(47, 158, 110, 0.217)" stroke="#d9dee5" stroke-width="1"/>
+<text x="270.0" y="425.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">13</text>
+<rect x="316" y="372" width="92" height="92" fill="rgba(47, 158, 110, 0.526)" stroke="#d9dee5" stroke-width="1"/>
+<text x="362.0" y="425.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">120</text>
+<rect x="408" y="372" width="92" height="92" fill="rgba(47, 158, 110, 0.373)" stroke="#2f9e6e" stroke-width="1"/>
+<text x="454.0" y="425.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold">28</text>
+</svg>

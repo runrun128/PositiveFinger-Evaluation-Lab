@@ -1,0 +1,39 @@
+{
+  "name": "positivefinger-1000",
+  "version": "2",
+  "created_at": "2026-12-12T06:20:23Z",
+  "source": "Dataset/generated/generated_1000.jsonl",
+  "output": "Dataset/test/test_1000.jsonl",
+  "sha256": "c1ace09c50d09f3331bb4e8af95472ba5d3e4c402ced6cd1d82ffa0a1d142a80",
+  "count": 1000,
+  "labels": {
+    "ambiguous": 250,
+    "negative": 250,
+    "neutral": 250,
+    "positive": 250
+  },
+  "human_labels": {
+    "missing": 1000
+  },
+  "categories": {
+    "complex_emotion": 125,
+    "context_dependent": 125,
+    "contrast": 50,
+    "daily_conversation": 120,
+    "negation": 60,
+    "negative_expression": 90,
+    "neutral": 190,
+    "positive_expression": 140,
+    "sarcasm": 50,
+    "slang": 50
+  },
+  "label_sources": {
+    "construction": 1000
+  },
+  "review_status": {
+    "unreviewed": 1000
+  },
+  "human_reviewed": 0,
+  "notes": "Frozen evaluation set. Do not edit after freezing.",
+  "warning": "AI/construction labels are provisional, not human ground truth."
+}
