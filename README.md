@@ -46,6 +46,20 @@ PositiveFinger-Evaluation-Lab/
 
 ## クイックスタート
 
+### macOS アプリ
+
+配布版が公開されたら、[GitHub Releases](https://github.com/runrun128/PositiveFinger-Evaluation-Lab/releases) の「Assets」から `PositiveFinger-Research-Lab-<バージョン>-macOS-Universal.zip` をダウンロードしてください。ZIPを展開し、`PositiveFinger Research Lab.app` を「アプリケーション」フォルダに移して開きます。macOS 13以降のApple Silicon MacとIntel Macに対応します。
+
+ソースから起動する場合は、リポジトリ直下で `swift run pf-lab` を実行してください。起動後は「サンプルを入れる」→「テスト」で6文を試せます。
+
+#### 配布担当者向け
+
+macOS上で `bash Scripts/package-lab.sh 1.2.0` を実行すると、`.build/pf-lab-distribution/` に動作確認用のアプリを入れたZIPが作成されます。配布用は `PF_LAB_SIGN_IDENTITY` にキーチェーン内の **Developer ID Application** の署名IDを指定してビルドします。
+
+署名後のZIPを [Appleの公証サービス](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) に提出します。承認されたらZIPを展開し、`xcrun stapler staple` で `.app` に公証チケットを添付します。チケット付きの `.app` を `ditto -c -k --keepParent` で再圧縮し、そのZIPを同じバージョンのGitHub Releaseへ添付してください。
+
+### CLIと実験
+
 ```bash
 # 1. エンジンが本体と同一か確認
 Scripts/sync-engine.sh ../PositiveFinger check
