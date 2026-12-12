@@ -27,6 +27,10 @@ executable="$app/Contents/MacOS/pf-lab"
 mkdir -p "$(dirname "$executable")"
 xcrun lipo -create "$arm64_dir/pf-lab" "$x86_64_dir/pf-lab" -output "$executable"
 xcrun lipo "$executable" -verify_arch arm64 x86_64
+mkdir -p "$app/Contents/Resources"
+cp "$root/Sources/PositiveFingerJudge/Resources/pf_extended_judge_dictionary.tsv" \
+   "$root/Sources/PositiveFingerJudge/Resources/pf_tohoku_judge_dictionary.tsv" \
+   "$root/Documentation/TohokuDictionary.md" "$app/Contents/Resources/"
 
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>

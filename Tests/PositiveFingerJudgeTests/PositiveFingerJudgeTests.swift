@@ -42,6 +42,38 @@ final class PositiveFingerJudgeTests: XCTestCase {
         XCTAssertTrue(result.positiveWords.isEmpty)
     }
 
+    func testExtendedDictionaryAddsWordsWithoutChangingTheOriginalV2() {
+        let baseline = ResearchJudge.predict(id: "base", text: "有意義", config: .v2)
+        let extended = ResearchJudge.predict(id: "extra", text: "有意義", config: .v2Extended)
+        let negative = ResearchJudge.predict(id: "negative", text: "不快", config: .v2Extended)
+
+        XCTAssertEqual(baseline.predictedLabel, .neutral)
+        XCTAssertEqual(extended.predictedLabel, .positive)
+        XCTAssertTrue(extended.detectedWords.contains("有意義"))
+        XCTAssertEqual(negative.predictedLabel, .negative)
+        XCTAssertTrue(negative.detectedWords.contains("不快"))
+    }
+
+    func testExtendedDictionaryKeepsTheLongTextFallback() {
+        let text = String(repeating: "あ", count: 201)
+        let result = ResearchJudge.predict(id: "long", text: text, config: .v2Extended)
+        XCTAssertFalse(result.v2Ran)
+        XCTAssertEqual(result.fallbackReason, "maxCharacters(200)")
+    }
+
+    func testTohokuModeUsesImportedNounsAndExpressions() {
+        let original = ResearchJudge.predict(id: "base", text: "安寧", config: .v2)
+        let noun = ResearchJudge.predict(id: "noun", text: "安寧", config: .v2Tohoku)
+        let expression = ResearchJudge.predict(id: "expression", text: "気まずい", config: .v2Tohoku)
+
+        XCTAssertEqual(original.predictedLabel, .neutral)
+        XCTAssertEqual(noun.predictedLabel, .positive)
+        XCTAssertTrue(noun.detectedWords.contains("安寧"))
+        XCTAssertEqual(expression.predictedLabel, .negative)
+        XCTAssertTrue(expression.detectedWords.contains("気まずい"))
+        XCTAssertEqual(noun.engine, "PositiveJudgeEngine(tohoku-dictionary)")
+    }
+
     func testSarcasmMarkerIsFlagged() {
         let result = ResearchJudge.predict(
             id: "s",

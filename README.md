@@ -52,6 +52,8 @@ PositiveFinger-Evaluation-Lab/
 
 ソースから起動する場合は、リポジトリ直下で `swift run pf-lab` を実行してください。起動後は「サンプルを入れる」→「テスト」で6文を試せます。
 
+判定モードの「v2（東北大辞書）」で、本体に同梱する東北大学の日本語評価極性辞書と独自の追加語彙を使えます。「v2（追加辞書）」は独自の追加語彙だけを使い、既定の `v2` は従来の実験を再現できます。出典と変換方法は [東北大辞書の資料](Documentation/TohokuDictionary.md) を参照してください。
+
 #### 配布担当者向け
 
 macOS上で `bash Scripts/package-lab.sh 1.2.0` を実行すると、`.build/pf-lab-distribution/` に動作確認用のアプリを入れたZIPが作成されます。配布用は `PF_LAB_SIGN_IDENTITY` にキーチェーン内の **Developer ID Application** の署名IDを指定してビルドします。

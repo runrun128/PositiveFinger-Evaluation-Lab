@@ -12,7 +12,11 @@ let package = Package(
     targets: [
         .target(
             name: "PositiveFingerJudge",
-            path: "Sources/PositiveFingerJudge"
+            path: "Sources/PositiveFingerJudge",
+            resources: [
+                .copy("Resources/pf_extended_judge_dictionary.tsv"),
+                .copy("Resources/pf_tohoku_judge_dictionary.tsv"),
+            ]
         ),
         .executableTarget(
             name: "pf-evaluate",

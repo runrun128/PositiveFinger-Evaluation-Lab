@@ -16,6 +16,10 @@ public enum ResearchConfig: String, Codable, CaseIterable {
     case legacy
     /// The morphological judge with the app's 200-character fallback guard.
     case v2
+    /// v2 with the additional sentiment dictionary shipped with PositiveFinger.
+    case v2Extended = "v2-extended"
+    /// v2 with the Tohoku University and PositiveFinger supplementary dictionaries.
+    case v2Tohoku = "v2-tohoku"
     /// The morphological judge without the app latency guard (research view).
     case engineDefault = "engine-default"
     /// Morphological judge with sarcasm detection disabled.
@@ -100,6 +104,21 @@ public struct ResearchPrediction: Codable {
 /// `PositiveJudgeEngine`, `PositiveEngine`, `PositiveJudgeAdapter`, and
 /// `PositiveJudgeLexicon` sources.
 public enum ResearchJudge {
+    private static let extendedJudge = judgeWithDictionary(named: "pf_extended_judge_dictionary")
+    private static let tohokuJudge = judgeWithDictionary(named: "pf_tohoku_judge_dictionary")
+
+    private enum DictionaryEdition {
+        case builtIn
+        case extended
+        case tohoku
+    }
+
+    private static func judgeWithDictionary(named filename: String) -> PositiveJudgeEngine {
+        let url = Bundle.main.url(forResource: filename, withExtension: "tsv")
+            ?? Bundle.module.url(forResource: filename, withExtension: "tsv")
+        return PositiveJudgeEngine(bundledDictionaryURL: url)
+    }
+
     public static func predict(
         id: String,
         text: String,
@@ -127,6 +146,10 @@ public enum ResearchJudge {
             outcome = judgeLegacy(text)
         case .v2:
             outcome = judgeEngine(text, options: effectiveOptions, guardLength: true)
+        case .v2Extended:
+            outcome = judgeEngine(text, options: effectiveOptions, guardLength: true, dictionary: .extended)
+        case .v2Tohoku:
+            outcome = judgeEngine(text, options: effectiveOptions, guardLength: true, dictionary: .tohoku)
         case .engineDefault, .engineNoSarcasm, .engineNoContrast:
             outcome = judgeEngine(text, options: effectiveOptions, guardLength: false)
         case .simpleDictionary:
@@ -236,7 +259,12 @@ public enum ResearchJudge {
 
     // MARK: Morphological judge path
 
-    private static func judgeEngine(_ text: String, options: ResearchOptions, guardLength: Bool) -> Outcome {
+    private static func judgeEngine(
+        _ text: String,
+        options: ResearchOptions,
+        guardLength: Bool,
+        dictionary: DictionaryEdition = .builtIn
+    ) -> Outcome {
         if guardLength, text.count > options.maxCharacters {
             let legacy = PositiveEngine.shared.analyze(text)
             return Outcome(
@@ -255,7 +283,20 @@ public enum ResearchJudge {
             )
         }
 
-        let judged = PositiveJudgeEngine.shared.judge(text, options: options.toInternal())
+        let judge: PositiveJudgeEngine
+        let engineName: String
+        switch dictionary {
+        case .builtIn:
+            judge = .shared
+            engineName = "PositiveJudgeEngine"
+        case .extended:
+            judge = extendedJudge
+            engineName = "PositiveJudgeEngine(extended-dictionary)"
+        case .tohoku:
+            judge = tohokuJudge
+            engineName = "PositiveJudgeEngine(tohoku-dictionary)"
+        }
+        let judged = judge.judge(text, options: options.toInternal())
         return Outcome(
             label: map(raw: judged.label),
             rawLabel: judged.label,
@@ -276,7 +317,7 @@ public enum ResearchJudge {
             isSarcasm: judged.isSarcasm,
             v2Ran: true,
             fallbackReason: nil,
-            engine: "PositiveJudgeEngine"
+            engine: engineName
         )
     }
 

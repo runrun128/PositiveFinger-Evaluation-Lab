@@ -4,7 +4,9 @@ import SwiftUI
 
 @MainActor
 struct LabView: View {
-    private static let modes: [ResearchConfig] = [.v2, .engineDefault, .app, .legacy, .simpleDictionary]
+    private static let modes: [ResearchConfig] = [
+        .v2, .v2Extended, .v2Tohoku, .engineDefault, .app, .legacy, .simpleDictionary,
+    ]
 
     @StateObject private var model = LabModel()
     @State private var showsOptions = false
@@ -45,10 +47,11 @@ struct LabView: View {
             Spacer()
             Picker("判定モード", selection: $model.config) {
                 ForEach(Self.modes, id: \.self) { mode in
-                    Text(mode == .app ? "app(compare)" : mode.rawValue).tag(mode)
+                    Text(modeTitle(mode)).tag(mode)
                 }
             }
             .fixedSize()
+            .help("東北大辞書の出典は、東北大学 乾・岡崎研究室の日本語評価極性辞書です。")
             .disabled(model.isRunning)
             Button("サンプルを入れる") { model.input = LabModel.sample }
                 .disabled(model.isRunning)
@@ -59,6 +62,15 @@ struct LabView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+    }
+
+    private func modeTitle(_ mode: ResearchConfig) -> String {
+        switch mode {
+        case .v2Extended: return "v2（追加辞書）"
+        case .v2Tohoku: return "v2（東北大辞書）"
+        case .app: return "app(compare)"
+        default: return mode.rawValue
+        }
     }
 
     private var inputPane: some View {
