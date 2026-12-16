@@ -1,4 +1,7 @@
 import Foundation
+#if PF_RUST
+import CRustJudge
+#endif
 
 // MARK: - Public research vocabulary
 
@@ -16,6 +19,9 @@ public enum ResearchConfig: String, Codable, CaseIterable {
     case legacy
     /// The morphological judge with the app's 200-character fallback guard.
     case v2
+    #if PF_RUST
+    case rust = "rust-context"
+    #endif
     /// v2 with the additional sentiment dictionary shipped with PositiveFinger.
     case v2Extended = "v2-extended"
     /// v2 with the Tohoku University and PositiveFinger supplementary dictionaries.
@@ -146,6 +152,11 @@ public enum ResearchJudge {
             outcome = judgeLegacy(text)
         case .v2:
             outcome = judgeEngine(text, options: effectiveOptions, guardLength: true)
+        #if PF_RUST
+        case .rust:
+            effectiveOptions = ResearchOptions(contrastWeight: min(3, max(1, options.contrastWeight)))
+            outcome = judgeRust(text, weight: effectiveOptions.contrastWeight)
+        #endif
         case .v2Extended:
             outcome = judgeEngine(text, options: effectiveOptions, guardLength: true, dictionary: .extended)
         case .v2Tohoku:
@@ -195,6 +206,38 @@ public enum ResearchJudge {
         let fallbackReason: String?
         let engine: String
     }
+
+    #if PF_RUST
+    private static func judgeRust(_ text: String, weight: Int) -> Outcome {
+        var hits: [DetectedHit] = []
+        let flags = text.utf8CString.withUnsafeBytes { bytes in
+            withUnsafeMutablePointer(to: &hits) { context in
+                pf_predict_v1(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count - 1,
+                              Int32(weight), context) { context, start, count, polarity, negations, weight in
+                    let term = String(decoding: UnsafeBufferPointer(start: start, count: count), as: UTF8.self)
+                    let hit = DetectedHit(surface: term, base: term, polarity: Int(polarity),
+                                          negations: Int(negations), weight: Int(weight))
+                    context?.assumingMemoryBound(to: [DetectedHit].self).pointee.append(hit)
+                }
+            }
+        }
+        let labels: [ResearchLabel] = [.neutral, .positive, .negative, .ambiguous]
+        let label = labels[Int(flags & 3)]
+        let sarcasm = flags >= 0 && flags & 4 != 0
+        var reasons: [String] = []
+        if flags < 0 { reasons.append("Rust入力エラー") }
+        if flags >= 0 && flags & 8 != 0 { reasons.append("引用内は集計対象外") }
+        if flags >= 0 && flags & 16 != 0 { reasons.append("逆接後の重み ×" + String(weight)) }
+        if hits.contains(where: { $0.negations > 0 }) { reasons.append("直後の否定") }
+        if sarcasm { reasons.append("皮肉の可能性") }
+        return Outcome(label: label, rawLabel: label.rawValue, isPositive: label == .positive,
+                       score: hits.reduce(0) { $0 + $1.polarity * $1.weight },
+                       detectedWords: hits.map(\.surface),
+                       positiveWords: hits.filter { $0.polarity > 0 }.map(\.surface),
+                       hits: hits, reasons: reasons, isSarcasm: sarcasm, v2Ran: false,
+                       fallbackReason: nil, engine: "Rust context 0.1")
+    }
+    #endif
 
     // MARK: App adapter path
 

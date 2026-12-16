@@ -54,6 +54,18 @@ PositiveFinger-Evaluation-Lab/
 
 判定モードの「v2（東北大辞書）」で、本体に同梱する東北大学の日本語評価極性辞書と独自の追加語彙を使えます。「v2（追加辞書）」は独自の追加語彙だけを使い、既定の `v2` は従来の実験を再現できます。出典と変換方法は [東北大辞書の資料](Documentation/TohokuDictionary.md) を参照してください。
 
+#### Rust版と比較する
+
+隣に `PositiveFinger-engine` を配置し、Rust 2024 editionとlet chainsに対応するツールチェーンを使います。別の場所にある場合は環境変数 `PF_ENGINE_DIR` に指定します。
+
+```bash
+bash Scripts/build-rust-lab.sh 1.3.0
+```
+
+RustとSwiftのテスト後、実行したMacのCPU向けに静的リンクしたアプリのZIPを生成します。末尾のバージョンを省くとビルドとテストまで実行します。起動は `.build/release/pf-lab`、CLIは `.build/release/pf-evaluate --config rust-context --input 入力.jsonl` です。通常の `swift run pf-lab` はSwift専用の構成です。
+
+同じ入力で「v2（東北大辞書）」と「Rust（文脈・試作）」を選び、それぞれの結果を保存して比較します。Rust版は小規模な独自語彙、直後の否定、逆接後の重み、引用の除外を使います。詳細設定は逆接重みだけが有効です。皮肉の疑いを曖昧に保留するため、肯定の取りこぼしと誤加点の両方を確認してください。
+
 #### 配布担当者向け
 
 macOS上で `bash Scripts/package-lab.sh 1.2.0` を実行すると、`.build/pf-lab-distribution/` に動作確認用のアプリを入れたZIPが作成されます。配布用は `PF_LAB_SIGN_IDENTITY` にキーチェーン内の **Developer ID Application** の署名IDを指定してビルドします。

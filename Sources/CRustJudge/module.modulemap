@@ -1,0 +1,4 @@
+module CRustJudge {
+    header "judge.h"
+    export *
+}

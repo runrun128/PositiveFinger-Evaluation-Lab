@@ -6,7 +6,7 @@ import SwiftUI
 struct LabView: View {
     private static let modes: [ResearchConfig] = [
         .v2, .v2Extended, .v2Tohoku, .engineDefault, .app, .legacy, .simpleDictionary,
-    ]
+    ] + ResearchConfig.allCases.filter { $0.rawValue == "rust-context" }
 
     @StateObject private var model = LabModel()
     @State private var showsOptions = false
@@ -65,6 +65,7 @@ struct LabView: View {
     }
 
     private func modeTitle(_ mode: ResearchConfig) -> String {
+        if mode.rawValue == "rust-context" { return "Rust（文脈・試作）" }
         switch mode {
         case .v2Extended: return "v2（追加辞書）"
         case .v2Tohoku: return "v2（東北大辞書）"
@@ -103,11 +104,16 @@ struct LabView: View {
 
             DisclosureGroup("詳細設定", isExpanded: $showsOptions) {
                 VStack(alignment: .leading, spacing: 10) {
+                    if model.config.rawValue == "rust-context" {
+                        Text("引用部分を除外し、皮肉の疑いは曖昧と判定します。")
+                            .font(.caption)
+                    }
                     Picker("皮肉モード", selection: $model.options.sarcasmMode) {
                         Text("flag").tag("flag")
                         Text("negative").tag("negative")
                         Text("off").tag("off")
                     }
+                    .disabled(model.config.rawValue == "rust-context")
                     Stepper(value: $model.options.contrastWeight, in: 1...3) {
                         HStack {
                             Text("逆接重み")
@@ -121,6 +127,7 @@ struct LabView: View {
                         Text(model.options.threshold.formatted(.number.precision(.fractionLength(2))))
                             .monospacedDigit()
                     }
+                    .disabled(model.config.rawValue == "rust-context")
                     if model.config == .app || model.config == .legacy || model.config == .simpleDictionary {
                         Text("このモードの判定には既存の既定設定が使われます。")
                             .font(.caption)
